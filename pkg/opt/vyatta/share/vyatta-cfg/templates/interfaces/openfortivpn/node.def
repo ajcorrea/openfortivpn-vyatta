@@ -1,0 +1,13 @@
+tag:
+priority: 460
+type: txt
+help: Fortinet SSL VPN client interface (openfortivpn)
+val_help: <fortvpnN>; Fortinet SSL VPN interface name
+syntax:expression: pattern $VAR(@) "^fortvpn[0-9]{1,3}$" \
+                   ; "interface name must be fortvpn0-fortvpn999"
+
+commit:expression: $VAR(./server/@) != "" ; "server must be set for $VAR(@)"
+commit:expression: $VAR(./username/@) != "" ; "username must be set for $VAR(@)"
+commit:expression: $VAR(./password/@) != "" ; "password must be set for $VAR(@)"
+
+end: /opt/openfortivpn/interface.sh "$COMMIT_ACTION" "$VAR(@)"

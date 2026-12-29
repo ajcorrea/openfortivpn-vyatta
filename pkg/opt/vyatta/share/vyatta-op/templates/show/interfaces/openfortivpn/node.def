@@ -1,0 +1,2 @@
+help: Show Fortinet SSL VPN (openfortivpn) interfaces
+run: /opt/openfortivpn/show.sh

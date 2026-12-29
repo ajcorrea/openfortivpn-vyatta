@@ -1,0 +1,2 @@
+help: Show the connection log of this interface
+run: /opt/openfortivpn/show.sh "$4" log

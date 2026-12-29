@@ -1,0 +1,3 @@
+type: txt
+help: VPN password
+syntax:expression: pattern $VAR(@) "^[^\n]{1,256}$" ; "invalid password"

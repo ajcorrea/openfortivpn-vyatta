@@ -1,0 +1,3 @@
+type: txt
+help: Authentication realm (only if the gateway uses one)
+syntax:expression: pattern $VAR(@) "^[A-Za-z0-9._-]{1,64}$" ; "invalid realm"

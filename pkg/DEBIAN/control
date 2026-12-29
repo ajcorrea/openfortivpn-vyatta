@@ -1,0 +1,12 @@
+Package: openfortivpn-vyatta
+Version: @VERSION@
+Architecture: mips
+Maintainer: Alexandre Jeronimo Correa <ajcorrea@users.noreply.github.com>
+Section: net
+Priority: optional
+Depends: ppp
+Homepage: https://github.com/ajcorrea/openfortivpn-vyatta
+Description: Fortinet SSL VPN client for EdgeRouter with configure commands
+ openfortivpn (static build, OpenSSL included) with "interfaces openfortivpn"
+ configuration nodes for EdgeOS. Routes are set with
+ "protocols static interface-route ... next-hop-interface fortvpnN".

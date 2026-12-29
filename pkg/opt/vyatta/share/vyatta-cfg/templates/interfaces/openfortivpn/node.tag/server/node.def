@@ -1,0 +1,6 @@
+type: txt
+help: VPN gateway (IPv4 address or host name)
+val_help: ipv4; Gateway IPv4 address
+val_help: txt; Gateway host name
+syntax:expression: pattern $VAR(@) "^[A-Za-z0-9.-]{1,253}$" \
+                   ; "invalid server: use an IPv4 address or a host name"

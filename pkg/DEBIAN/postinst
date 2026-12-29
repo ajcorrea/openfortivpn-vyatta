@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+mkdir -p /config/openfortivpn
+chmod 700 /config/openfortivpn
+exit 0

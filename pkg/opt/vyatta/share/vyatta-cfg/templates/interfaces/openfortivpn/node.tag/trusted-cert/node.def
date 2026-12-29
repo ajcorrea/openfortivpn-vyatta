@@ -1,0 +1,5 @@
+multi:
+type: txt
+help: SHA-256 digest of a trusted gateway certificate (learned automatically on the first connection if not set)
+val_help: txt; 64 hex characters
+syntax:expression: pattern $VAR(@) "^[0-9a-fA-F]{64}$" ; "trusted-cert must be a SHA-256 digest (64 hex characters)"

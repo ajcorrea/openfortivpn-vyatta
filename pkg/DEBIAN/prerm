@@ -1,0 +1,9 @@
+#!/bin/sh
+# Stop the tunnels before removing or upgrading the package
+for p in /var/run/openfortivpn-*.pid; do
+    [ -f "$p" ] || continue
+    pid=$(cat "$p")
+    kill -TERM -- "-$pid" 2>/dev/null || kill -TERM "$pid" 2>/dev/null
+    rm -f "$p"
+done
+exit 0

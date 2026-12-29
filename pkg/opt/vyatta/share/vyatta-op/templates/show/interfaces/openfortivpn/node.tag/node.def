@@ -1,0 +1,3 @@
+help: Show one Fortinet SSL VPN interface
+allowed: cli-shell-api listActiveNodes interfaces openfortivpn | tr -d "'"
+run: /opt/openfortivpn/show.sh "$4"
