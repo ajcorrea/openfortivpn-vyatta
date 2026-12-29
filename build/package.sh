@@ -2,7 +2,7 @@
 # Builds openfortivpn-vyatta_<version>_mips.deb from pkg/ and the static binary in build/out/.
 set -eu
 cd "$(dirname "$0")/.."
-VERSION="${VERSION:-0.1.1}"
+VERSION="${VERSION:-0.1.2}"
 BIN="${BIN:-build/out/openfortivpn}"
 [ -x "$BIN" ] || { echo "missing $BIN: run build/build.sh first"; exit 1; }
 ST=$(mktemp -d)

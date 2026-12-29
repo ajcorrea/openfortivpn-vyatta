@@ -17,21 +17,21 @@ Fortinet SSL VPN client ([openfortivpn](https://github.com/adrienverge/openforti
 On the router:
 
 ```
-curl -fL -o /tmp/openfortivpn-vyatta_0.1.1_mips.deb https://raw.githubusercontent.com/ajcorrea/openfortivpn-vyatta/main/dist/openfortivpn-vyatta_0.1.1_mips.deb
-sudo dpkg -i /tmp/openfortivpn-vyatta_0.1.1_mips.deb
+curl -fL -o /tmp/openfortivpn-vyatta_0.1.2_mips.deb https://raw.githubusercontent.com/ajcorrea/openfortivpn-vyatta/main/dist/openfortivpn-vyatta_0.1.2_mips.deb
+sudo dpkg -i /tmp/openfortivpn-vyatta_0.1.2_mips.deb
 ```
 
 Or copy the `.deb` yourself and:
 
 ```
-sudo dpkg -i openfortivpn-vyatta_0.1.1_mips.deb
+sudo dpkg -i openfortivpn-vyatta_0.1.2_mips.deb
 ```
 
 To keep it after a firmware upgrade:
 
 ```
 sudo mkdir -p /config/data/firstboot/install-packages
-sudo cp openfortivpn-vyatta_0.1.1_mips.deb /config/data/firstboot/install-packages/
+sudo cp openfortivpn-vyatta_0.1.2_mips.deb /config/data/firstboot/install-packages/
 ```
 
 ## Configure

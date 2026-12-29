@@ -16,6 +16,22 @@ trap 'log "stopping"; [ $child -gt 0 ] && kill -TERM $child 2>/dev/null; wait $c
 # Keep the log small (RAM disk)
 trim() { [ -f "$LOG" ] && [ "$(wc -c < "$LOG")" -gt 524288 ] && tail -n 2000 "$LOG" > "$LOG.tmp" && mv "$LOG.tmp" "$LOG"; }
 
+# Some gateways force their public IP as the ppp peer address. The kernel then adds a
+# /32 route to the gateway through the tunnel, the VPN's own TLS connection goes into
+# the tunnel and the link dies (~40 s, "received 0 bytes"). Remove that route: the
+# gateway stays reachable through the normal default route.
+watch_peer() {
+    local pid=$1 peer done=""
+    while kill -0 "$pid" 2>/dev/null; do
+        peer=$(ip -4 -o addr show dev "$IF" 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($i=="peer"){split($(i+1),a,"/"); print a[1]}}')
+        if [ -n "$peer" ] && ip -4 route show exact "$peer/32" dev "$IF" 2>/dev/null | grep -q .; then
+            ip -4 route del "$peer/32" dev "$IF" 2>/dev/null && [ "$done" != "$peer" ] && log "removed route to the gateway peer $peer through $IF"
+            done=$peer
+        fi
+        sleep 1
+    done
+}
+
 log "starting $IF"
 # Config files written by 0.1.0 lack this line (see interface.sh)
 grep -q '^pppd-accept-remote' "$CONF" || echo "pppd-accept-remote = 0" >> "$CONF"
@@ -30,8 +46,11 @@ while true; do
     start=$(date +%s)
     "$BIN" "${args[@]}" >> "$LOG" 2>&1 &
     child=$!
+    watch_peer $child &
+    watcher=$!
     wait $child
     rc=$?
+    kill $watcher 2>/dev/null
     child=0
     # First connection: save the certificate digest shown by openfortivpn and retry at once
     if ! grep -q '^trusted-cert' "$CONF" && [ ! -s "$CERT" ]; then
