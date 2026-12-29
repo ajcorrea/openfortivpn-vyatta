@@ -14,6 +14,15 @@ Fortinet SSL VPN client ([openfortivpn](https://github.com/adrienverge/openforti
 
 ## Install
 
+On the router:
+
+```
+curl -fL -o /tmp/openfortivpn-vyatta_0.1.0_mips.deb https://raw.githubusercontent.com/ajcorrea/openfortivpn-vyatta/main/dist/openfortivpn-vyatta_0.1.0_mips.deb
+sudo dpkg -i /tmp/openfortivpn-vyatta_0.1.0_mips.deb
+```
+
+Or copy the `.deb` yourself and:
+
 ```
 sudo dpkg -i openfortivpn-vyatta_0.1.0_mips.deb
 ```
