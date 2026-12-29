@@ -17,6 +17,8 @@ trap 'log "stopping"; [ $child -gt 0 ] && kill -TERM $child 2>/dev/null; wait $c
 trim() { [ -f "$LOG" ] && [ "$(wc -c < "$LOG")" -gt 524288 ] && tail -n 2000 "$LOG" > "$LOG.tmp" && mv "$LOG.tmp" "$LOG"; }
 
 log "starting $IF"
+# Config files written by 0.1.0 lack this line (see interface.sh)
+grep -q '^pppd-accept-remote' "$CONF" || echo "pppd-accept-remote = 0" >> "$CONF"
 delay=5
 while true; do
     trim

@@ -2,4 +2,10 @@
 set -e
 mkdir -p /config/openfortivpn
 chmod 700 /config/openfortivpn
+# Upgrade: start again the tunnels that prerm stopped
+for c in /config/openfortivpn/*.conf; do
+    [ -f "$c" ] || continue
+    IF=$(basename "$c" .conf)
+    /sbin/start-stop-daemon -S -b -m -p "/var/run/openfortivpn-$IF.pid" -x /opt/openfortivpn/runner.sh -- "$IF" || true
+done
 exit 0

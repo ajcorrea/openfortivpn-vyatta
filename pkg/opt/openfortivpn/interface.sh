@@ -44,6 +44,9 @@ start() {
         echo "set-dns = 0"
         echo "pppd-use-peerdns = 0"
         echo "pppd-ifname = $IF"
+        # Remote address 169.254.2.1: the gateway's public IP as ppp peer would route the
+        # VPN's own TLS connection into the tunnel (loop, link drops after ~40 s)
+        echo "pppd-accept-remote = 0"
     } > "$tmp"
     sudo install -m 600 -o root -g root "$tmp" "$CONF"
     rm -f "$tmp"
