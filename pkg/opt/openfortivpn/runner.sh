@@ -24,9 +24,20 @@ watch_peer() {
     local pid=$1 peer done=""
     while kill -0 "$pid" 2>/dev/null; do
         peer=$(ip -4 -o addr show dev "$IF" 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($i=="peer"){split($(i+1),a,"/"); print a[1]}}')
-        if [ -n "$peer" ] && ip -4 route show exact "$peer/32" dev "$IF" 2>/dev/null | grep -q .; then
-            ip -4 route del "$peer/32" dev "$IF" 2>/dev/null && [ "$done" != "$peer" ] && log "removed route to the gateway peer $peer through $IF"
-            done=$peer
+        if [ -n "$peer" ]; then
+            # main table and any other table (EdgeOS load-balance copies the
+            # interface routes into its own tables, e.g. 201/202 used by lb-local)
+            local t
+            for t in $(ip -4 route show table all exact "$peer/32" dev "$IF" 2>/dev/null \
+                       | awk '{t="main"; for(i=1;i<=NF;i++) if($i=="table") t=$(i+1); print t}' | sort -u); do
+                [ "$t" = "local" ] && continue
+                if ip -4 route del "$peer/32" dev "$IF" table "$t" 2>/dev/null; then
+                    case " $done " in
+                        *" $peer|$t "*) ;;
+                        *) log "removed route to the gateway peer $peer through $IF (table $t)"; done="$done $peer|$t" ;;
+                    esac
+                fi
+            done
         fi
         sleep 1
     done
